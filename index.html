@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playlist Musik</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #121212;
+  color: white;
+}
+
+header {
+  background: #1DB954;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Video */
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: black;
+}
+
+.video-container iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Playlist */
+.playlist {
+  padding: 15px;
+}
+
+.song-card {
+  background: #1e1e1e;
+  margin-bottom: 10px;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.song-card.active {
+  border-color: #1DB954;
+}
+
+.song-card:hover {
+  background: #2a2a2a;
+}
+
+@media (min-width: 768px) {
+  .playlist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>🎧 Playlist Favorit Saya</header>
+
+<div class="video-container">
+  <iframe id="player"
+    src="https://www.youtube-nocookie.com/embed/NAo38Q9c4xA?rel=0&playsinline=1"
+    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="playlist">
+
+  <div class="song-card active" onclick="play(this,'NAo38Q9c4xA')">▶️ Lagu 1</div>
+  <div class="song-card" onclick="play(this,'R1Pmcy74Kfs')">🎵 Lagu 2</div>
+  <div class="song-card" onclick="play(this,'J-dv_DcDD_A')">🎵 Lagu 3</div>
+  <div class="song-card" onclick="play(this,'tQ0yjYUFKAE')">🎵 Lagu 4</div>
+  <div class="song-card" onclick="play(this,'pE49WK-oNjU')">🎵 Lagu 5</div>
+  <div class="song-card" onclick="play(this,'tcYodQoapMg')">🎵 Lagu 6</div>
+  <div class="song-card" onclick="play(this,'ffxKSjUwKdU')">🎵 Lagu 7</div>
+  <div class="song-card" onclick="play(this,'Ph54wQG8ynk')">🎵 Lagu 8</div>
+  <div class="song-card" onclick="play(this,'KEG7b851Ric')">🎵 Lagu 9</div>
+  <div class="song-card" onclick="play(this,'fk4BbF7B29w')">🎵 Lagu 10</div>
+
+</div>
+
+<script>
+function play(el, id) {
+  document.getElementById("player").src =
+    "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+
+  document.querySelectorAll(".song-card").forEach(c => {
+    c.classList.remove("active");
+    c.innerHTML = c.innerHTML.replace("▶️","🎵");
+  });
+
+  el.classList.add("active");
+  el.innerHTML = el.innerHTML.replace("🎵","▶️");
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
